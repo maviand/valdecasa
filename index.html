@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Valdecasa & Asociados</title>
+<link rel="icon" href="valdecasa-escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2942;--teal:#1E6F78;--gold:#C59B43;--slate:#4A5D6E;--cloud:#F7F9FB;--bad:#B42318}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--cloud)}
+.lado{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:48px}
+.lado img{width:min(340px,80%);height:auto;border-radius:14px;display:block}
+.lado h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.75rem;line-height:1.25;margin:32px 0 12px;max-width:26ch}
+.lado p{color:#C9D6E3;max-width:44ch;line-height:1.55;margin:0}
+.lado .linea{width:48px;height:3px;background:var(--gold);border-radius:2px;margin-top:24px}
+.lado small{color:#9DB0C2}
+.form-lado{display:flex;align-items:center;justify-content:center;padding:32px}
+form{width:100%;max-width:380px;background:#fff;border:1px solid #E1E7ED;border-radius:16px;padding:32px;box-shadow:0 10px 30px rgb(15 41 66/.08)}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.5rem;margin:0 0 6px}
+.sub{color:var(--slate);margin:0 0 24px;font-size:.95rem}
+label{display:block;font-weight:500;font-size:.9rem;margin:16px 0 6px}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid #C3CDD7;border-radius:10px;color:var(--navy);background:#fff}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.clave{position:relative}
+.clave button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font:500 .85rem Inter,sans-serif;cursor:pointer;padding:6px 8px}
+.enviar{margin-top:24px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
+.enviar:hover{background:#185C64}
+.error{display:none;margin-top:16px;padding:10px 12px;border-radius:10px;background:#FDECEA;color:var(--bad);font-size:.9rem}
+.error.ver{display:block}
+.demo{margin-top:20px;padding:10px 12px;border-radius:10px;background:#F7EFDD;color:#7A5A17;font-size:.85rem;line-height:1.45}
+@media (max-width:820px){body{grid-template-columns:1fr}.lado{padding:28px}.lado h2{font-size:1.3rem;margin-top:20px}.lado small{display:none}}
+</style>
+<script>try{if(sessionStorage.getItem("vc-sesion")==="1")location.replace("panel.html")}catch(e){}</script>
+</head>
+<body>
+<section class="lado">
+ <div>
+  <img src="valdecasa-logo.png" alt="Valdecasa & Asociados">
+  <h2>Panel de corredores para trabajar con Seguros Pepín</h2>
+  <p>Cotiza, emite y da seguimiento a pólizas, renovaciones, reclamaciones y comisiones desde un solo lugar.</p>
+  <div class="linea"></div>
+ </div>
+ <small>Ambiente de demostración. Los datos son ficticios.</small>
+</section>
+<main class="form-lado">
+ <form id="f" novalidate>
+  <h1>Iniciar sesión</h1>
+  <p class="sub">Entra con tu correo y contraseña.</p>
+  <label for="correo">Correo electrónico</label>
+  <input id="correo" name="correo" type="email" autocomplete="username" required autofocus>
+  <label for="clave">Contraseña</label>
+  <div class="clave"><input id="clave" name="clave" type="password" autocomplete="current-password" required><button type="button" id="ver" aria-controls="clave">Mostrar</button></div>
+  <button class="enviar" type="submit">Entrar</button>
+  <div class="error" id="err" role="alert">El correo o la contraseña no son correctos.</div>
+  <div class="demo"><strong>Acceso de demostración:</strong> admin@admin.com / admin</div>
+ </form>
+</main>
+<script>
+const f=document.getElementById('f'),err=document.getElementById('err'),clave=document.getElementById('clave');
+document.getElementById('ver').onclick=e=>{const v=clave.type==='password';clave.type=v?'text':'password';e.target.textContent=v?'Ocultar':'Mostrar'};
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const c=f.correo.value.trim().toLowerCase(),k=f.clave.value;
+ if(c==='admin@admin.com'&&k==='admin'){try{sessionStorage.setItem('vc-sesion','1')}catch(x){}location.href='panel.html'}
+ else{err.classList.add('ver');clave.value='';clave.focus()}
+});
+</script>
+</body>
+</html>
